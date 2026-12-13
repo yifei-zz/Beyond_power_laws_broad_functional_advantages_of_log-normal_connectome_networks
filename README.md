@@ -1,6 +1,6 @@
 # README
 
-Code and simulation data for *Beyond power laws: broad functional advantages of log-normal brain networks*.
+Code and simulation data for *Beyond power laws: broad functional advantages of log-normal connectome networks*.
 
 ## Installation
 
@@ -9,6 +9,8 @@ Use Python 3.12. Brian2 may require a C++ compiler. Run from the repository root
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+
 
 ## Usage
 
@@ -29,16 +31,20 @@ Outputs are saved under `result/`. Use `python reproduce.py COMMAND --help` for 
 
 `data/functional/` contains the five simulation observation tables. Variables and preprocessing are defined in `code/src/connectome_dynamics/reproduction.py`.
 
-Biological connectomes must be obtained separately:
+The study used 14 whole-brain connectomes from four invertebrate species and two regional connectomes from two vertebrate species. Obtain these data separately from the sources below.
 
-| Dataset                  | Source                                     |
-| ------------------------ | ------------------------------------------ |
-| Adult C. elegans         | https://doi.org/10.1038/s41586-019-1352-7  |
-| Developmental C. elegans | https://doi.org/10.1038/s41586-021-03778-8 |
-| Platynereis larva        | https://doi.org/10.7554/eLife.97964.2      |
-| Drosophila larva         | https://doi.org/10.1126/science.add9330    |
-| Drosophila adult         | https://doi.org/10.1038/s41586-024-07968-y |
-| Ciona tadpole            | https://doi.org/10.7554/eLife.16962        |
+| Connectome                                                   | Source                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Adult *C. elegans*                                           | https://doi.org/10.1038/s41586-019-1352-7                    |
+| Developmental *C. elegans*                                   | https://doi.org/10.1038/s41586-021-03778-8                   |
+| *P. dumerilii* larva                                         | https://doi.org/10.7554/eLife.97964.2                        |
+| *D. melanogaster* larva                                      | https://doi.org/10.1126/science.add9330                      |
+| *D. melanogaster* adult                                      | https://doi.org/10.1038/s41586-024-07968-y                   |
+| *C. intestinalis* tadpole                                    | https://doi.org/10.7554/eLife.16962                          |
+| Zebrafish hindbrain (*D. rerio*)                             | https://github.com/goldman-lab/Connectome-Model/tree/main/data |
+| Mouse visual cortex (*M. musculus*, MICrONS v1181, graph v2.0.0) | https://zenodo.org/records/13849415                          |
+
+### Whole-brain connectome analysis
 
 Prepare trusted `.pkl` files containing `networkx.DiGraph` objects: neurons are nodes, edges point from presynaptic to postsynaptic neurons, and `weight` stores the synapse count for each ordered neuron pair. Save graphs in `result/processed_connectomes/`, using the filenames listed in `network_statistics.py`.
 
